@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detector</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            height: 40px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.025em;
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('.//upload/home\ background\ omage.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .page-container {
+            height: 100vh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+        }
+
+        .snap-section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            min-height: 100vh;
+        }
+
+        #about, #contact {
+            scroll-snap-align: none;
+            min-height: auto;
+        }
+
+        .side-sections {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 0;
+            width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            padding: 2rem;
+            border-radius: 1rem 0 0 1rem;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-green-800 text-white shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold">PlantCare</a>
+                <div class="hidden md:flex items-center">
+                    <div class="flex space-x-8">
+                        <a href="#" class="nav-link px-4 py-2 hover:bg-green-700 rounded-md transition-colors">Home</a>
+                        <button class="nav-link px-4 py-2 hover:bg-green-700 rounded-md transition-colors" onclick="toggleAbout()">About</button>
+                        <button class="nav-link px-4 py-2 hover:bg-green-700 rounded-md transition-colors" onclick="toggleContact()">Contact</button>
+                        <a href="images.html" class="nav-link px-4 py-2 hover:bg-green-700 rounded-md transition-colors">Images & Diagnoses</a>
+                        <a href="login.html" class="nav-link px-4 py-2 hover:bg-green-700 rounded-md transition-colors">Login</a>
+                        <a href="register.html" class="bg-white text-green-800 px-4 py-2 rounded-md hover:bg-green-100 transition-colors">Register</a>
+                    </div>
+                </div>
+                <button class="md:hidden focus:outline-none">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav> <!-- Hero Section -->
+    <section class="hero-bg text-white py-32 px-4">
+        <div class="container mx-auto text-center" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Detect Plant Diseases Early</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Protect your crops with our AI-powered disease
+                detection system</p>
+            <a href="#crops" class="bg-white text-green-800 font-bold py-3 px-8 rounded-full hover:bg-green-100 transition duration-300 inline-block">Get Started</a>
+        </div>
+    </section> <!-- Crops Section -->
+    <section id="crops" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Supported Crops</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"> <!-- Crop 1 -->
+                <div class="crop-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300"> <img
+                        src=".//upload/plant n hd.jpeg" alt="plant" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">PLANT</h3>
+                        <p class="text-gray-600 mb-4">Detect common diseases like early blight, late blight, and leaf
+                            mold.</p> <a href="./upload.html" class="text-green-600 font-medium hover:text-green-800">To Upload
+                            Image →</a>
+                    </div>
+                </div> <!-- Crop 4 -->
+                <div class="crop-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300"> <img
+                        src=".//upload/fruits hd.jpeg" alt="fruits" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">FRUITS</h3>
+                        <p class="text-gray-600 mb-4">Identify wheat diseases including rust, powdery mildew, and
+                            fusarium.</p> <a href="./upload.html" class="text-green-600 font-medium hover:text-green-800">To Upload
+                            Image →</a>
+                    </div>
+                </div> <!-- Crop 5 -->
+                <div class="crop-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300"> <img
+                        src=".//upload/Paddy-Rice.jpg" alt="paddy" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">PADDY</h3>
+                        <p class="text-gray-600 mb-4">Detect rice diseases like blast, bacterial blight, and sheath
+                            blight.</p> <a href="./upload.html" class="text-green-600 font-medium hover:text-green-800">To Upload
+                            Image →</a>
+                    </div>
+                </div> <!-- Crop 6 -->
+                <div class="crop-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300"> <img
+                        src=".//upload/vegetables.webp" alt="vegetables" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">VEGETABLES</h3>
+                        <p class="text-gray-600 mb-4">Identify soybean diseases including root rot, bacterial blight,
+                            and downy mildew.</p> <a href="./upload.html" class="text-green-600 font-medium hover:text-green-800">To
+                            Upload Image →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Fixed Side Panel) -->
+    <div id="about-panel" class="side-sections hidden">
+        <button onclick="toggleAbout()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+            <i data-feather="x"></i>
+        </button>
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">About PlantCare</h2>
+        <div class="flex flex-col space-y-6">
+            <img src="./p.img/plant.jpeg" alt="About PlantCare" class="rounded-lg shadow-lg w-full">
+            <div>
+                <p class="text-gray-700 mb-4">PlantCare is an innovative platform that uses artificial intelligence to help farmers and gardeners detect plant diseases early.</p>
+                <p class="text-gray-700 mb-4">Our system analyzes images of your plants and provides accurate diagnoses within seconds, helping you take timely action to protect your crops.</p>
+                <p class="text-gray-700">With support for multiple crops and diseases, PlantCare is your trusted partner in maintaining healthy plants and maximizing yields.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section (Fixed Side Panel) -->
+    <div id="contact-panel" class="side-sections hidden">
+        <button onclick="toggleContact()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+            <i data-feather="x"></i>
+        </button>
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Contact Us</h2>
+        <form class="space-y-6">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+                <input type="text" id="name" name="name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="email" name="email" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div>
+                <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                <textarea id="message" name="message" rows="4" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-green-500 focus:border-green-500"></textarea>
+            </div>
+            <div>
+                <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">Send Message</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-xl font-bold">PlantCare</h3>
+                    <p class="text-gray-400 mt-2">AI-powered plant disease detection</p>
+                </div>
+                <div class="flex space-x-6"> <a href="#" class="text-gray-400 hover:text-white"><i
+                            data-feather="facebook"></i></a> <a href="#" class="text-gray-400 hover:text-white"><i
+                            data-feather="twitter"></i></a> <a href="#" class="text-gray-400 hover:text-white"><i
+                            data-feather="instagram"></i></a> <a href="#" class="text-gray-400 hover:text-white"><i
+                            data-feather="linkedin"></i></a> </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 PlantCare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>AOS.init();</script>
+    <script>feather.replace();</script>
+    <script>
+        function toggleAbout() {
+            const panel = document.getElementById('about-panel');
+            const contactPanel = document.getElementById('contact-panel');
+            contactPanel.classList.add('hidden');
+            panel.classList.toggle('hidden');
+        }
+
+        function toggleContact() {
+            const panel = document.getElementById('contact-panel');
+            const aboutPanel = document.getElementById('about-panel');
+            aboutPanel.classList.add('hidden');
+            panel.classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>

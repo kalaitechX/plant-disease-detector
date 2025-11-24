@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Photo - PlantCare</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .upload-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('.//upload/plant\ home\ background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        #previewImage {
+            max-height: 300px;
+            display: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-green-800 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold">PlantCare</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="hover:text-green-200">Home</a>
+                    <a href="index.html#about" class="hover:text-green-200">About</a>
+                    <a href="index.html#contact" class="hover:text-green-200">Contact</a>
+                    <a href="images.html" class="hover:text-green-200">Images & Diagnoses</a>
+                    <span id="authLinks">
+                        <a href="login.html" class="hover:text-green-200">Login</a>
+                    </span>
+                </div>
+                <button class="md:hidden focus:outline-none">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Required Message -->
+    <div id="loginMessage" class="hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-4">Login Required</h2>
+            <p class="text-gray-600 text-center mb-6">Please log in to upload and analyze plant images.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="login.html" class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700 transition-colors">Login</a>
+                <a href="register.html" class="bg-gray-200 text-gray-800 px-6 py-2 rounded-md hover:bg-gray-300 transition-colors">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Section -->
+    <section class="upload-bg min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-lg shadow-xl">
+            <div>
+                <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">
+                    Upload Plant Photo
+                </h2>
+                <p class="mt-2 text-center text-sm text-gray-600">
+                    Upload a clear photo of your plant for disease detection
+                </p>
+            </div>
+
+            <div class="mt-8 space-y-6">
+                <div class="rounded-md shadow-sm space-y-4">
+                    <!-- Image Preview -->
+                    <div class="flex justify-center">
+                        <img id="previewImage" class="rounded-lg border border-gray-300" alt="Preview">
+                    </div>
+                    
+                    <!-- File Upload -->
+                    <div class="flex items-center justify-center w-full">
+                        <label for="plantPhoto" class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                <i data-feather="upload" class="w-10 h-10 text-gray-400 mb-3"></i>
+                                <p class="mb-2 text-sm text-gray-500">
+                                    <span class="font-semibold">Click to upload</span> or drag and drop
+                                </p>
+                                <p class="text-xs text-gray-500">JPG, PNG (MAX. 5MB)</p>
+                            </div>
+                            <input id="plantPhoto" type="file" class="hidden" accept="image/*" />
+
+
+
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <button id="analyzeBtn" type="button" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        <span class="absolute left-0 inset-y-0 flex items-center pl-3">
+                            <i data-feather="search" class="h-5 w-5 text-green-500 group-hover:text-green-400"></i>
+                        </span>
+                        Analyze Photo
+                    </button>
+                </div>
+                <div id="analysisResult" class="mt-4 hidden max-w-md mx-auto bg-white p-4 rounded-lg shadow border"></div>
+            </div>
+        </div>
+    </section>
+
+   <script>
+   // Handle authentication state
+   function handleAuthState() {
+       const token = localStorage.getItem('token');
+       const userName = localStorage.getItem('userName');
+       const authLinks = document.getElementById('authLinks');
+       const loginMessage = document.getElementById('loginMessage');
+       const uploadSection = document.querySelector('.upload-bg');
+       
+       if (!token) {
+           // Update navigation menu
+           authLinks.innerHTML = `
+               <a href="login.html" class="hover:text-green-200">Login</a>
+           `;
+           // Show login required message and hide upload section
+           loginMessage.classList.remove('hidden');
+           uploadSection.classList.add('hidden');
+           return false;
+       } else {
+           // Update navigation for logged in user
+           authLinks.innerHTML = `
+               <span class="text-green-200 mr-4">Welcome, ${userName || 'User'}</span>
+               <button onclick="logout()" class="hover:text-green-200">Logout</button>
+           `;
+           // Hide login message and show upload section
+           loginMessage.classList.add('hidden');
+           uploadSection.classList.remove('hidden');
+           return true;
+       }
+   }
+
+   // Logout function
+   function logout() {
+       localStorage.removeItem('token');
+       localStorage.removeItem('userName');
+       window.location.href = 'login.html';
+   }
+
+   // Utility to show analysis output
+   function renderAnalysis(result) {
+       const container = document.getElementById('analysisResult');
+       container.innerHTML = '';
+       if (!result || !result.diagnosis) {
+           container.innerHTML = '<p class="text-red-600">No analysis result returned.</p>';
+           container.classList.remove('hidden');
+           return;
+       }
+
+       const d = result.diagnosis;
+       const treatment = d.treatment || {};
+
+       const html = `
+           <h3 class="text-xl font-bold text-gray-800 mb-2">Diagnosis: ${escapeHtml(d.label || d.name || 'Unknown')}</h3>
+           <p class="text-sm text-gray-600 mb-2"><strong>Confidence:</strong> ${escapeHtml(d.confidence || d.probability || 'N/A')}</p>
+           ${d.description ? `<p class="text-gray-700 mb-2">${escapeHtml(d.description)}</p>` : ''}
+           ${treatment && (treatment.steps?.length || treatment.medicines?.length || treatment.preventiveMeasures?.length) ? `
+               <div class="mt-3">
+                   <h4 class="font-semibold">Treatment / Recommendations</h4>
+                   ${treatment.steps && treatment.steps.length ? `<div class="text-sm text-gray-700 mt-1"><strong>Steps:</strong><ul class="list-disc list-inside">${treatment.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul></div>` : ''}
+                   ${treatment.medicines && treatment.medicines.length ? `<div class="text-sm text-gray-700 mt-1"><strong>Medicines:</strong><ul class="list-disc list-inside">${treatment.medicines.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul></div>` : ''}
+                   ${treatment.preventiveMeasures && treatment.preventiveMeasures.length ? `<div class="text-sm text-gray-700 mt-1"><strong>Prevention:</strong><ul class="list-disc list-inside">${treatment.preventiveMeasures.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul></div>` : ''}
+               </div>
+           ` : '<p class="text-gray-600">No treatment information available.</p>'}
+       `;
+
+       container.innerHTML = html;
+       container.classList.remove('hidden');
+   }
+
+   // Small HTML escaper
+   function escapeHtml(str) {
+       if (!str) return '';
+       return String(str)
+           .replace(/&/g, '&amp;')
+           .replace(/</g, '&lt;')
+           .replace(/>/g, '&gt;')
+           .replace(/\"/g, '&quot;')
+           .replace(/'/g, '&#39;');
+   }
+
+   // Check authentication on page load
+   document.addEventListener('DOMContentLoaded', function() {
+       handleAuthState();
+   });
+
+   // Show image preview when file is selected
+   document.getElementById('plantPhoto').addEventListener('change', function(e) {
+       const file = e.target.files[0];
+       const resultContainer = document.getElementById('analysisResult');
+       resultContainer.classList.add('hidden');
+       if (file) {
+           const reader = new FileReader();
+           reader.onload = function(event) {
+               const preview = document.getElementById('previewImage');
+               preview.src = event.target.result;
+               preview.style.display = 'block';
+           }
+           reader.readAsDataURL(file);
+       }
+   });
+
+   // Analyze button click handler - sends multipart/form-data to /api/analyze and displays result
+   document.getElementById('analyzeBtn').addEventListener('click', async function(e) {
+       e.preventDefault();
+       const token = localStorage.getItem('token');
+       if (!token) {
+           window.location.href = 'login.html';
+           return;
+       }
+
+       const input = document.getElementById('plantPhoto');
+       const file = input.files[0];
+       if (!file) return alert('Please choose an image first.');
+
+       const formData = new FormData();
+       formData.append('plantPhoto', file);
+
+       const analyzeBtn = document.getElementById('analyzeBtn');
+       const originalText = analyzeBtn.innerHTML;
+       analyzeBtn.disabled = true;
+       analyzeBtn.innerHTML = '<svg class="animate-spin h-5 w-5 mx-auto text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+
+       try {
+           const res = await fetch('/api/analyze', {
+               method: 'POST',
+               headers: {
+                   'Authorization': 'Bearer ' + token
+               },
+               body: formData
+           });
+
+           // handle non-json or error codes
+           const contentType = res.headers.get('content-type') || '';
+           if (!res.ok) {
+               let errMsg = `Server returned ${res.status}`;
+               if (contentType.includes('application/json')) {
+                   const errBody = await res.json();
+                   errMsg = errBody.message || JSON.stringify(errBody);
+               } else {
+                   const text = await res.text();
+                   errMsg = text || errMsg;
+               }
+               alert('Analysis failed: ' + errMsg);
+               return;
+           }
+
+           const data = contentType.includes('application/json') ? await res.json() : null;
+           if (data && data.success) {
+               // Render analysis result inline
+               renderAnalysis(data.diagnosis ? { diagnosis: data.diagnosis } : data);
+           } else {
+               alert((data && data.message) ? data.message : 'Analysis returned no result.');
+           }
+       } catch (err) {
+           console.error('Error:', err);
+           alert('Network error. Please check your connection and try again.');
+       } finally {
+           analyzeBtn.disabled = false;
+           analyzeBtn.innerHTML = originalText;
+           feather.replace();
+       }
+   });
+   </script>
+
+</body>
+</html>
